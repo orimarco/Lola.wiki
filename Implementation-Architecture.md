@@ -16,9 +16,14 @@ Lola's activity has 2 main parts:
 
 ## 1. Parsing Lexies
 
-
 The core algorithm for parsing lexies is the _directive_ algorithm, which can be found in [Iddo's thesis](https://github.com/orimarco/Lola/blob/master/thesis.pdf), page 73.
 
-In this implementation every keyword in Lola is represented by a `Builder`, in a different class.
+In this implementation every keyword in Lola is represented by a `Builder`, in a different class. All tokens and keywords are just nodes in the parsing tree.
+
 Every `Builder` has to implement the following methods:
-1. `boolean accepts(Node b)` - does the builder accept
+1. `boolean accepts(Node b)` - does the keyword accept some token\keyword?
+2. `void adopt(Node b)` - adopt this token (will be called only if the builder accepts the token).
+3. `Node done()` - the building process of this keyword is done, returns the built node.
+4. `boolean mature()` - did the builder mature into a valid keyword or must it consume more tokens\keywords?
+
+The _directive_ algorithm builds the parsing tree according to these methods.
