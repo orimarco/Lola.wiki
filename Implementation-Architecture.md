@@ -11,7 +11,9 @@ Lola's activity has 2 main parts:
 Lexies are built out of Lola keywords and domain tokens. They have a form of a tree, a `@Find` keyword is the source of the tree and is to be followed by domain tokens, `RegExp` keywords, `Generating Expressions` keywords and `Elaborator` keywords. Those keywords in their turn may have children which are tokens, regExps, generating expressions and elaborators.
 
 A RegExp (**RE**) is a keyword which is used for specifying the pattern. i.e. @Sequence, @Either, @OneOrMore, @Optional, ...
+
 A Generating Expression (**GE**) is a keyword used for specifying code that will be generated to the ouput. i.e. @ForEach, @If and the @ keyword.
+
 An Elaborator is a keyword which follows some specific keywords and is important for their activity. i.e. @else, @or, @exceptFor, @separator, ... and @Find elaborators - @replace, @append, @prepend, @example, @assert, @anchor, and more.
  
 
