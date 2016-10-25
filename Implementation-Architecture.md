@@ -18,7 +18,7 @@ Lola's activity has 2 main parts:
 
 The core algorithm for parsing lexies is the _directive_ algorithm, which can be found in [Iddo's thesis](https://github.com/orimarco/Lola/blob/master/thesis.pdf), page 73.
 
-In this implementation every keyword in Lola is represented by a `Builder`, in a different class. All tokens and keywords are just nodes in the parsing tree.
+In this implementation every keyword in Lola is represented by a `Builder`, in a different class. All builders must reside in the `builders` package.
 
 Every `Builder` has to implement the following methods:
 1. `boolean accepts(Node b)` - does the keyword accept some token\keyword?
@@ -27,3 +27,10 @@ Every `Builder` has to implement the following methods:
 4. `boolean mature()` - did the builder mature into a valid keyword or must it consume more tokens\keywords?
 
 The _directive_ algorithm builds the parsing tree according to these methods.
+
+##2. Applying Lexies
+The algorithm is as following, we read the source input code token by token, whenever a Lexi is discovered it is added to a list of discovered lexies. At any point of parsing we create instances (`regexp`s, which are built recursively of course out of `regexp`s) of the lexies discovered so far and we try to apply them to token stream according to the following methods, which any `regexp` has to implement:
+*all tokens, in this point of the parsing are called bunnies.
+1. boolean eats(Bunny b) -can the regexp consume the token?
+2. void feed(Bunny b) - consume this token.
+3. boolean satiated() - is the regexp satisfied already?
