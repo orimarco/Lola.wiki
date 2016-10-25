@@ -30,6 +30,7 @@ The _directive_ algorithm builds the parsing tree according to these methods.
 
 ##2. Applying Lexies
 The algorithm is as following, we read the source input code ad tokenize it using the `JFlexer` and the `Tokenizer`, resulting in a stream of tokens. Whenever a Lexi is discovered it is added to a list of discovered lexies.
+
 At every point of parsing we create instances (`regexp`s, which are built recursively of course out of `regexp`s) of the lexies discovered so far and we try to apply them to token stream according to the following methods, which any `regexp` has to implement:
 *all tokens, in this point of the parsing are called bunnies.
 1. boolean eats(Bunny b) -can the regexp consume the token?
