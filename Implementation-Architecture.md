@@ -14,6 +14,7 @@ Lola's activity has 2 main parts:
 
 2. Apply the lexies on the source code and transform it accordingly.
 
+*Implementation for both parts are in the `Parser` class.
 ## 1. Parsing Lexies
 
 The core algorithm for parsing lexies is the _directive_ algorithm, which can be found in [Iddo's thesis](https://github.com/orimarco/Lola/blob/master/thesis.pdf), page 73.
@@ -36,3 +37,5 @@ At every point of parsing we create instances (`regexp`s, which are built recurs
 1. boolean eats(Bunny b) -can the regexp consume the token?
 2. void feed(Bunny b) - consume this token.
 3. boolean satiated() - is the regexp satisfied already?
+
+Whenever a lexi changes the text we start the whole process again accordingly to the _FixedPoint_ algorithm which can be found in [Iddo's thesis](https://github.com/orimarco/Lola/blob/master/thesis.pdf), page 78. We repeat until we consume all tokens and no changes are done.
